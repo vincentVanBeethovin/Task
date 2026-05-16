@@ -9,6 +9,7 @@ namespace StretchApp.src.views
         public MainForm()
         {
             InitializeComponent();
+            
             TaskBoard board = new TaskBoard();
             board.Dock = DockStyle.Fill;
             this.Controls.Add(board);

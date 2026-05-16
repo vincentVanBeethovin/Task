@@ -14,10 +14,18 @@ namespace StretchApp.src.views
         public TaskBoard()
         {
             InitializeComponent();
-            // Initialize the controller and pass this view to it
             _controller = new TaskController(this);
-
             SetupSearchUI();
+
+
+            this.Load += new EventHandler(TaskBoard_Load);
+        }
+
+        private void TaskBoard_Load(object sender, EventArgs e)
+        {
+            _controller.LoadAllTasks();
+            flpTask.Invalidate();
+            flpTask.Update();
         }
 
         private void SetupSearchUI()
@@ -29,7 +37,7 @@ namespace StretchApp.src.views
             txtSearch.TextChanged += (s, e) => _controller.HandleSearch(txtSearch.Text);
         }
 
-        // The View's only job: Drawing the list of tasks provided by the controller
+       
         public void DisplayTasks(List<src.models.Task> taskList)
         {
             flpTask.Controls.Clear();
@@ -38,7 +46,6 @@ namespace StretchApp.src.views
                 TaskCard card = new TaskCard();
                 card.SetData(task);
 
-                // Wire up actions back to the controller
                 card.OnDelete += (t) => _controller.HandleDeleteTask(t);
                 card.OnEdit += (t) => _controller.HandleEditTask(t);
 
@@ -46,14 +53,14 @@ namespace StretchApp.src.views
             }
         }
 
-        // UI Event Handlers (Delegating to Controller)
+       
         private void btnAddTask_Click(object sender, EventArgs e) => _controller.HandleAddTask();
         private void btnAll_Click(object sender, EventArgs e) => _controller.LoadAllTasks();
         private void btnHigh_Click(object sender, EventArgs e) => _controller.FilterByPriority("High");
         private void btnMedium_Click(object sender, EventArgs e) => _controller.FilterByPriority("Medium");
-        private void btnLow_Click(object sender, EventArgs e) => _controller.FilterByPriority("Low");
+        private void btnLow_Click(object sender, EventArgs e) => _controller.FilterByPriority("Low"); 
 
-        // Public getters for the controller to manipulate search UI state
+       
         public TextBox SearchBox => txtSearch;
     }
 }

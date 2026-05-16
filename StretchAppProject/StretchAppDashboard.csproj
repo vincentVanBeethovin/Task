@@ -10,10 +10,6 @@
 		<RootNamespace>StretchApp</RootNamespace>
 		<AssemblyTitle>StretchApp</AssemblyTitle>
 	</PropertyGroup>
-	<ItemGroup>
-	  <EmbeddedResource Remove="src\views\AddTask.resx" />
-	  <EmbeddedResource Remove="src\views\TaskCard.resx" />
-	</ItemGroup>
 
 	<!-- REMOVE THE <ItemGroup> THAT HAS <Compile Include="TaskBoardView.cs" /> -->
 

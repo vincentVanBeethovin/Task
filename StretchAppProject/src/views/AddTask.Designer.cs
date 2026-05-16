@@ -23,6 +23,7 @@ namespace StretchApp.src.views
             }
             base.Dispose(disposing);
         }
+        
 
         #region Component Designer generated code
 

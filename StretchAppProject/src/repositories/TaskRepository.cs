@@ -7,12 +7,14 @@ namespace StretchApp.src.repositories
     
     public class TaskRepository
     {
-        private List<models.Task> _tasks = new List<models.Task>();
+      
+        private static List<models.Task> _tasks = new List<models.Task>();
 
         public List<models.Task> FetchAll() => _tasks;
 
         public void Insert(models.Task task) => _tasks.Add(task);
 
         public void Remove(models.Task task) => _tasks.Remove(task);
+
     }
 }

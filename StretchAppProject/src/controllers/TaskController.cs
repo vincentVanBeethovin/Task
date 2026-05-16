@@ -8,7 +8,7 @@ namespace StretchApp.src.controllers
 {
     public class TaskController
     {
-        private TaskService _service = new TaskService();
+        private TaskService _service = TaskService.Instance;
         private TaskBoard _view;
 
         public TaskController(TaskBoard view)
@@ -28,15 +28,21 @@ namespace StretchApp.src.controllers
                 AddTask addTaskUI = new AddTask { Dock = DockStyle.Fill };
                 form.Controls.Add(addTaskUI);
 
+                
                 if (form.ShowDialog() == DialogResult.OK)
                 {
                     var task = new StretchApp.src.models.Task
                     {
                         Title = addTaskUI.TaskTitle,
+                        Notes = addTaskUI.TaskNotes,
+                        Deadline = addTaskUI.TaskDeadline,
                         Priority = addTaskUI.TaskPriority,
+                        Status = addTaskUI.TaskStatus,
+                        CreatedAt = DateTime.Now
                     };
 
                     _service.AddTask(task);
+                    LoadAllTasks();
                 }
             }
         }
@@ -56,6 +62,7 @@ namespace StretchApp.src.controllers
                 if (form.ShowDialog() == DialogResult.OK)
                 {
                     
+
                     task.Title = editUI.TaskTitle;
                     task.Notes = editUI.TaskNotes;
                     task.Deadline = editUI.TaskDeadline;
